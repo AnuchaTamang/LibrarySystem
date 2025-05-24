@@ -19,19 +19,9 @@ if(empty($ids))
 
       <div class="container-fluid">
 
-        <!-- Breadcrumbs-->
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="#">View Book</a>
-          </li>
-          
-        </ol>
+        <h4>View Books</h4>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            View Book Details
-          </div> -->
 
             <div class="card-body">
             <div class="table-responsive">

@@ -18,7 +18,6 @@ if(empty($id))
 
       <div class="container-fluid">
 
-        <!-- Breadcrumbs-->
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
             <a href="#">View Book</a>
@@ -27,10 +26,6 @@ if(empty($id))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            View Book Details
-          </div> -->
 
             <div class="card-body">
             <div class="table-responsive">

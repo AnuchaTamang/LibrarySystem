@@ -43,14 +43,7 @@ include('include/header.php'); ?>
     <div id="content-wrapper">
 
       <div class="container-fluid">
-
-        <!-- Breadcrumbs-->
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="#">Dashboard</a>
-          </li>
-          
-        </ol>
+        <h4>Dashboard</h4>
 
         <div class="row">
 

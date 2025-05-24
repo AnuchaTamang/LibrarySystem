@@ -61,9 +61,9 @@ include('include/header.php');
     <div style="width: 250px;">
         <?php include('include/side-bar.php'); ?>
     </div>
-    <div style="flex-grow: 1; padding: 20px;">
+    <div style="flex-grow: 1; padding-left: 5px;">
 
-    <h2>Fine Calculation</h2>
+    <h4>Fine Calculation</h4>
 
 <table>
     <thead>

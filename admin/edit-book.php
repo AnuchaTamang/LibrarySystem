@@ -20,7 +20,6 @@ if(isset($_REQUEST['save-book-btn']))
     $publisher_name = $_POST['publisher_name'];
     $price = $_POST['price'];
     $quantity = $_POST['quantity'];
-    // $location_name = $_POST['location_name'];
     $availability = $_POST['availability'];
             
     $update_book = mysqli_query($conn,"update tbl_book set book_name='$book_name', category='$category_name', isbnno='$isbn', author='$author_name', publisher='$publisher_name', price='$price', quantity='$quantity', availability='$availability' where id='$id'");
@@ -53,9 +52,6 @@ if(isset($_REQUEST['save-book-btn']))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            Edit Details</div> -->
              
             <form method="post" class="form-valide">
           <div class="card-body">

@@ -33,7 +33,6 @@ if(isset($_REQUEST['sbt-cat']))
 
       <div class="container-fluid">
 
-        <!-- Breadcrumbs-->
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
             <a href="#">Add Category</a>
@@ -42,9 +41,6 @@ if(isset($_REQUEST['sbt-cat']))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            Submit Details</div> -->
              
             <form method="post" class="form-valide">
           <div class="card-body">

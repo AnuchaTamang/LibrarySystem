@@ -14,7 +14,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
 
         <link rel="stylesheet" type="text/css" href="style.css">
 
@@ -80,29 +80,29 @@ input{
             </div>
         </section>
 
-        <?php
-session_start();
-include('connection.php'); // $conn must be defined here
+<?php
+    session_start();
+    include('connection.php'); 
 
-if(isset($_POST['submit'])) {
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
-    $password = mysqli_real_escape_string($conn, $_POST['password']);
-    $hashed_password = md5($password); // match the same way as in index.php
+    if(isset($_POST['submit'])) {
+        $email = mysqli_real_escape_string($conn, $_POST['email']);
+        $password = mysqli_real_escape_string($conn, $_POST['password']);
+        $hashed_password = md5($password); 
 
-    $query = "SELECT user_name, id FROM reg_student WHERE email='$email' AND password='$hashed_password' ";
-    $res = mysqli_query($conn, $query);
+        $query = "SELECT user_name, id FROM reg_student WHERE email='$email' AND password='$hashed_password' ";
+        $res = mysqli_query($conn, $query);
 
-    if(mysqli_num_rows($res) == 1) {
-        $row = mysqli_fetch_assoc($res);
-        $_SESSION['user_name'] = $row['user_name'];
-        $_SESSION['id'] = $row['id'];
+        if(mysqli_num_rows($res) == 1) {
+            $row = mysqli_fetch_assoc($res);
+            $_SESSION['user_name'] = $row['user_name'];
+            $_SESSION['id'] = $row['id'];
 
-        echo "<script>window.location='dashboard.php';</script>";
-        exit();
-    } else {
-        echo "<script>alert('Invalid email or password');</script>";
+            echo "<script>window.location='dashboard.php';</script>";
+            exit();
+        } else {
+            echo "<script>alert('Invalid email or password');</script>";
+        }
     }
-}
 ?>
 
 

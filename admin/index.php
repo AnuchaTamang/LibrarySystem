@@ -54,8 +54,7 @@ input{
             <div class="log_img">
                 <br><br>
                 <div class="box1">
-                    <!-- <h1 style="text-align: center; font-size: 30px;font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
-                        Library Management System</h1><br> -->
+
                     <h1 style="text-align: center;font-size: 30px;">Admin Login Form</h1><br>
                     
                     <form name="login" action="" method="post">
@@ -67,12 +66,6 @@ input{
                             <input class="btn btn-primary" type="submit" name="submit" value="Login" style="color: white; width:100%;height: 40px;margin-top: 8px;">
                         </div>
                     
-
-
-                        <!-- <p style="color: black; padding-left: 20px;">
-                            <br>
-                            New User?<a style="color: blue;text-align: center;" href="registration.php"> Sign Up</a>
-                        </p> -->
                     </form>
                 </div>
 
@@ -81,13 +74,11 @@ input{
 
         <?php
 session_start();
-// $conn must be defined here
 
-// include('../connection.php'); 
 if(isset($_POST['submit'])) {
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = mysqli_real_escape_string($conn, $_POST['password']);
-    $hashed_password = md5($password); // match the same way as in index.php
+    $hashed_password = md5($password); 
 
     $query = "SELECT name, id FROM admin WHERE email='$email' AND password='$hashed_password' ";
     $res = mysqli_query($conn, $query);

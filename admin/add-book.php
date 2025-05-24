@@ -17,10 +17,9 @@ if(isset($_REQUEST['sbt-book-btn']))
     $publisher_name = $_POST['publisher_name'];
     $price = $_POST['price'];
     $quantity = $_POST['quantity'];
-    $location_name = $_POST['location_name'];
     $availability = $_POST['availability'];
 
-    $insert_book = mysqli_query($conn,"insert into tbl_book set book_name='$book_name', category='$category_name', isbnno='$isbn', author='$author_name', publisher='$publisher_name', price='$price', quantity='$quantity', place='$location_name',  availability='$availability'");
+    $insert_book = mysqli_query($conn,"insert into tbl_book set book_name='$book_name', category='$category_name', isbnno='$isbn', author='$author_name', publisher='$publisher_name', price='$price', quantity='$quantity',  availability='$availability'");
 
     if($insert_book > 0)
     {

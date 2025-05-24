@@ -26,10 +26,6 @@ if(empty($id))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            View Details
-          </div> -->
 
             <div class="card-body">
             <div class="table-responsive">
@@ -42,8 +38,6 @@ if(empty($id))
                                                 <th>Contact No</th>
                                                 <th>User Name</th>
                                                 <th>EmailId</th>
-                                                
-                                                <!-- <th>Status</th> -->
                                                 <th>Action</th>
                                             </tr>
                                         </thead>

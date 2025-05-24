@@ -16,8 +16,7 @@ if(isset($_REQUEST['sv-user']))
   $contact=$_POST['contact'];
 	$user_name = $_POST['user_name'];
   $email = $_POST['email'];
-  // $role = $_POST['role'];
-  // $status = $_POST['status'];
+
 
   $update_user = mysqli_query($conn,"update reg_student set roll='$roll', contact='$contact', user_name='$user_name', email='$email' where id='$id'");
 
@@ -49,9 +48,6 @@ if(isset($_REQUEST['sv-user']))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            Edit Details</div> -->
              
             <form method="post" class="form-valide">
           <div class="card-body">

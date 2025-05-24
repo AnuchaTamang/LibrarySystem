@@ -46,9 +46,6 @@ if(isset($_REQUEST['sbt-usr']))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            Submit Details</div> -->
              
             <form method="post" class="form-valide">
           <div class="card-body">
