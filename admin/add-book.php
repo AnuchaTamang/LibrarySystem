@@ -9,8 +9,7 @@ if(empty($id))
 }
 if(isset($_REQUEST['sbt-book-btn']))
 {
-   
-	$book_name = $_POST['book_name'];
+    $book_name = trim($_POST['book_name']);
     $category_name = $_POST['category_name'];
     $isbn = $_POST['isbn'];
     $author_name = $_POST['author_name'];
@@ -19,17 +18,40 @@ if(isset($_REQUEST['sbt-book-btn']))
     $quantity = $_POST['quantity'];
     $availability = $_POST['availability'];
 
-    $insert_book = mysqli_query($conn,"insert into tbl_book set book_name='$book_name', category='$category_name', isbnno='$isbn', author='$author_name', publisher='$publisher_name', price='$price', quantity='$quantity',  availability='$availability'");
+    // similarity check
+    $threshold = 80;
+    $isDuplicate = false;
+    $similarTitle = '';
 
-    if($insert_book > 0)
-    {
-        ?>
-<script type="text/javascript">
-    alert("Book added successfully.")
-</script>
-<?php
+    $fetch_books = mysqli_query($conn, "SELECT book_name FROM tbl_book");
+    while ($row = mysqli_fetch_assoc($fetch_books)) {
+        $existingTitle = $row['book_name'];
+        similar_text(strtolower($book_name), strtolower($existingTitle), $percent);
+
+        if ($percent >= $threshold) {
+            $isDuplicate = true;
+            $similarTitle = $existingTitle;
+            break;
+        }
+    }
+
+    if ($isDuplicate) {
+        echo "<script>alert('Book NOT added. The title \"$book_name\" is $percent% similar to \"$similarTitle\".');</script>";
+    } else {
+        // Step 2: Insert book
+        $insert_book = mysqli_query($conn,"INSERT INTO tbl_book 
+            SET book_name='$book_name', category='$category_name', isbnno='$isbn', 
+                author='$author_name', publisher='$publisher_name', price='$price', 
+                quantity='$quantity', availability='$availability'");
+
+        if($insert_book) {
+            echo "<script>alert('Book added successfully.');</script>";
+        } else {
+            echo "<script>alert('Failed to add book.');</script>";
+        }
+    }
 }
-}
+
 ?>
 <?php include('include/header.php'); ?>
 <div id="wrapper">
@@ -48,9 +70,6 @@ if(isset($_REQUEST['sbt-book-btn']))
         </ol>
 
   <div class="card mb-3">
-          <!-- <div class="card-header">
-            <i class="fa fa-info-circle"></i>
-            Submit Book Details</div> -->
              
             <form method="post" class="form-valide">
           <div class="card-body">
@@ -133,8 +152,8 @@ if(isset($_REQUEST['sbt-book-btn']))
          
         </div>
      
-  <a class="scroll-to-top rounded" href="#page-top">
+  <!-- <a class="scroll-to-top rounded" href="#page-top">
     <i class="fas fa-angle-up"></i>
   </a>
- 
+  -->
  <?php include('include/footer.php'); ?>

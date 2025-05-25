@@ -9,9 +9,9 @@ if(empty($name))
 }
 
 // Fine rate
-$fine_per_day =6;
+$fine_per_day =10;
 
-// Fetch issued books where status = 1 (accepted/issued)
+// 
 $sql = "SELECT issue.id, issue.book_id, issue.user_name, issue.issue_date, issue.due_date, books.book_name 
         FROM tbl_issue AS issue
         JOIN tbl_book AS books ON issue.book_id = books.id

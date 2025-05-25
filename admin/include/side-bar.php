@@ -34,16 +34,6 @@
         
       </li>
 
-      <!-- <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: white;">
-          <i class="fa fa-map-marker"></i>
-          <span>Manage Place</span>
-        </a>
-        <div class="dropdown-menu" aria-labelledby="pagesDropdown">
-          <a class="dropdown-item" href="add-place.php">Add Place</a>
-          <a class="dropdown-item" href="view-place.php">View Place</a>
-      </div>
-      </li> -->
 
       <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: white;">

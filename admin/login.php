@@ -54,8 +54,6 @@ input{
             <div class="log_img">
                 <br><br>
                 <div class="box1">
-                    <!-- <h1 style="text-align: center; font-size: 30px;font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
-                        Library Management System</h1><br> -->
                     <h1 style="text-align: center;font-size: 30px;">Admin Login Form</h1><br>
                     
                     <form name="login" action="" method="post">
@@ -73,28 +71,27 @@ input{
             </div>
         </section>
 
-        <?php
-session_start();
-// $conn must be defined here
+<?php
+    session_start();
 
-if(isset($_POST['submit'])) {
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
-    $password = mysqli_real_escape_string($conn, $_POST['password']);
-    $hashed_password = md5($password); 
+    if(isset($_POST['submit'])) {
+        $email = mysqli_real_escape_string($conn, $_POST['email']);
+        $password = mysqli_real_escape_string($conn, $_POST['password']);
+        $hashed_password = md5($password); 
 
-    $query = "SELECT name, id FROM admin WHERE email='$email' AND password='$hashed_password' ";
-    $res = mysqli_query($conn, $query);
+        $query = "SELECT name, id FROM admin WHERE email='$email' AND password='$hashed_password' ";
+        $res = mysqli_query($conn, $query);
 
-    if(mysqli_num_rows($res) == 1) {
-        $row = mysqli_fetch_assoc($res);
-        $_SESSION['name'] = $row['name'];
-        $_SESSION['id'] = $row['id'];
+        if(mysqli_num_rows($res) == 1) {
+            $row = mysqli_fetch_assoc($res);
+            $_SESSION['name'] = $row['name'];
+            $_SESSION['id'] = $row['id'];
 
-        echo "<script>window.location='dashboard.php';</script>";
-        exit();
-    } else {
-        echo "<script>alert('Invalid email or password');</script>";
-    }
+            echo "<script>window.location='dashboard.php';</script>";
+            exit();
+        } else {
+            echo "<script>alert('Invalid email or password');</script>";
+        }
 }
 ?>
 

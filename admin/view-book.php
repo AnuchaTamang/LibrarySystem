@@ -85,9 +85,9 @@ if(empty($id))
 </div>
 </div>
 </div>
-<a class="scroll-to-top rounded" href="#page-top">
+<!-- <a class="scroll-to-top rounded" href="#page-top">
     <i class="fas fa-angle-up"></i>
-</a>
+</a> -->
 <?php include('include/footer.php'); ?>
  <script language="JavaScript" type="text/javascript">
 function confirmDelete(){
