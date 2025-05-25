@@ -50,8 +50,7 @@ include('connection.php');
         <div class="reg_img">
             <br /><br />
             <div class="box2">
-                <!-- <h1 style="text-align: center; font-size: 30px;font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
-                        Library Management System</h1><br> -->
+
                 <h1 style="text-align: center;font-size: 30px;">User Registration Form</h1>
 
                 <form name="Registration" action="" method="post">
@@ -61,8 +60,7 @@ include('connection.php');
                         <input class="form-control" type="text" id="fullname" name="fullname"
                             placeholder="Enter your fullname" required>
                         <br>
-                        <!-- <input class="form-control" type="text" id="lastname" name="lastname" placeholder="Enter your lastname" required>
-                            <br> -->
+         
                         <input class="form-control" type="text" id="roll" name="roll" placeholder="Roll No" required="">
                         <br>
                         <input class="form-control" type="text" id="phone" name="contact"
@@ -85,7 +83,7 @@ include('connection.php');
                             <br>
                             <!-- <a style="color: red;font-style: italic; padding-left: 22px;" href="">Forget Password</a> &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp -->
                             Already have an account? <a style="color: blue; text-align:center;"
-                                href="login.php">Login</a>
+                                href="index.php">Login</a>
                         </p>
 
                     </div>
@@ -97,9 +95,9 @@ include('connection.php');
 
     <?php
     if (isset($_POST['submit'])) {
-        include('connection.php'); // uses $conn
+        include('connection.php'); 
     
-        // Sanitize inputs
+        
         $fullname = mysqli_real_escape_string($conn, $_POST['fullname']);
         $roll = mysqli_real_escape_string($conn, $_POST['roll']);
         $contact = mysqli_real_escape_string($conn, $_POST['contact']);
@@ -108,17 +106,16 @@ include('connection.php');
         $password = md5(mysqli_real_escape_string($conn, $_POST['password']));
 
 
-
-
-        // Check if email already exists
+    // Phone number validation: must be exactly 10 digits
+    if (!preg_match("/^[0-9]{10}$/", $contact)) {
+        echo "<script>alert('Invalid phone number. Enter a 10-digit number.');</script>";
+    } else {
         $check_query = mysqli_query($conn, "SELECT email FROM reg_student WHERE email = '$email'");
         if (mysqli_num_rows($check_query) > 0) {
             echo "<script>alert('Email already registered');</script>";
         } else {
-            // Insert user
             $insert_query = "INSERT INTO reg_student (fullname,roll, contact, email,user_name,password) 
-                         VALUES ('$fullname','$roll', '$contact', '$email', '$user_name', '$password')";
-
+                             VALUES ('$fullname','$roll', '$contact', '$email', '$user_name', '$password')";
             if (mysqli_query($conn, $insert_query)) {
                 echo "<script>alert('Registration successful');</script>";
             } else {
@@ -126,6 +123,7 @@ include('connection.php');
             }
         }
     }
+}
     ?>
 
 
