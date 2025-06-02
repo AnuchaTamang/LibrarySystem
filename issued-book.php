@@ -1,6 +1,8 @@
 <?php
 session_start();
 include ('connection.php');
+include('session_check.php');
+
 $name = $_SESSION['user_name'];
 $ids = $_SESSION['id'];
 if(empty($ids))

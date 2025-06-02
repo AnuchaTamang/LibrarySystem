@@ -1,8 +1,11 @@
 <?php
 session_start();
+include 'connection.php';
+include('session_check.php');
+
 $name = $_SESSION['user_name'];
 $id = $_SESSION['id'];
-include 'connection.php';
+
 if(empty($name))
 {
     header("Location: index.php"); 
@@ -51,7 +54,7 @@ $result = $conn->query($sql);
 <body>
 
 <?php
-include('connection.php');
+//include('connection.php');
 include('include/header.php'); 
 
 ?>
