@@ -94,6 +94,32 @@ include('include/header.php'); ?>
     </section>
   </div>
 
+<!-- <div class="col-sm-4">
+  <section class="panel panel-featured-left panel-featured-primary">
+      <div class="panel-body returned">
+        <div class="widget-summary">
+          <div class="widget-summary-col widget-summary-col-icon">
+            <div class="summary-icon bg-secondary">
+              <i class="fa fa-book"></i>
+            </div>
+          </div>
+          <div class="widget-summary-col">
+            <div class="summary">
+              <h4 class="title">Reserved Books</h4>
+              <div class="info">
+                <strong class="amount"><?php echo $return_book; ?></strong><br>                
+              </div>
+            </div>
+            <div class="summary-footer">
+              <a class="text-muted text-uppercase"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</div> -->
+
+
   <div class="col-sm-4">
     <section class="panel panel-featured-left panel-featured-primary">
       <div class="panel-body total">

@@ -45,4 +45,19 @@
           <a class="dropdown-item" href="view-users.php">View Users</a>
       </div>
       </li>
+
+       <li class="nav-item ">
+        <a class="nav-link " href="reserve-request.php" style="color: white;">
+          <i class="fa fa-paper-plane"></i>
+          <span>Reserve Requests</span>
+        </a>       
+      </li>
+
+       <li class="nav-item ">
+        <a class="nav-link " href="upload-digital-book.php" style="color: white;">
+          <i class="fa fa-paper-plane"></i>
+          <span>Add Digital Book</span>
+        </a>
+        
+      </li>
      </ul>

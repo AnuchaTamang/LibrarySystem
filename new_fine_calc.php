@@ -15,7 +15,7 @@ $fine_per_day =10;
 $sql = "SELECT issue.id, issue.book_id, issue.user_name, issue.issue_date, issue.due_date, books.book_name 
         FROM tbl_issue AS issue
         JOIN tbl_book AS books ON issue.book_id = books.id
-        WHERE issue.status = 1";
+        WHERE issue.status = 1 AND issue.user_id = '$id'";
 
 $result = $conn->query($sql);
 ?>

@@ -131,7 +131,7 @@ $name = $_SESSION['name'];
         </div>
       </div>
     </section>
-  </div>
+</div>
 <div class="col-sm-4">
   <section class="panel panel-featured-left panel-featured-primary">
       <div class="panel-body user">
