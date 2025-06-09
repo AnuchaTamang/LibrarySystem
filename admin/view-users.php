@@ -1,12 +1,21 @@
 <?php
+include '../connection.php';
 session_start();
-include ('../connection.php');
-$name = $_SESSION['name'];
-$id = $_SESSION['id'];
-if(empty($id))
-{
-    header("Location: index.php"); 
+if (!isset($_SESSION['id']) || !isset($_SESSION['name'])) {
+    header("Location: index.php");
+    exit();
 }
+$name = $_SESSION['name']; 
+$id = $_SESSION['id'];
+// session_start();
+// include ('../connection.php');
+// $name = $_SESSION['name'];
+// $id = $_SESSION['id'];
+// if(empty($id))
+// {
+//     header("Location: index.php"); 
+// }
+
 ?>
 <?php include('include/header.php'); ?>
   <div id="wrapper">

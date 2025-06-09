@@ -16,7 +16,7 @@
 
       <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: white;">
-          <i class="fa fa-book"></i>
+          <i class="fa fa-paper-plane"></i>
           <span>Books Request</span>
         </a>
         <div class="dropdown-menu" aria-labelledby="pagesDropdown">
@@ -33,19 +33,22 @@
         </a>       
       </li> -->
 
-      </li>
-       <li class="nav-item ">
-        <a class="nav-link " href="new_fine_calc.php" style="color: white;">
-          <i class="fa fa-book"></i>
-          <span>Fine </span>
-        </a>    
-      </li>
 
       <li class="nav-item ">
         <a class="nav-link " href="view-digital-books.php" style="color: white;">
           <i class="fa fa-book"></i>
-          <span>Digital books </span>
+          <span>Digital Notes </span>
         </a>    
       </li>
+
+      </li>
+       <li class="nav-item ">
+        <a class="nav-link " href="new_fine_calc.php" style="color: white;">
+          <i class="fa fa-money"></i>
+          <span>Fine </span>
+        </a>    
+      </li>
+
+
     
     </ul>

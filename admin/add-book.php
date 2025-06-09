@@ -1,12 +1,22 @@
 <?php
+include '../connection.php';
 session_start();
-include ('../connection.php');
-$name = $_SESSION['name'];
-$id = $_SESSION['id'];
-if(empty($id))
-{
-    header("Location: index.php"); 
+if (!isset($_SESSION['id']) || !isset($_SESSION['name'])) {
+    header("Location: index.php");
+    exit();
 }
+$name = $_SESSION['name']; 
+$id = $_SESSION['id'];
+// session_start();
+// include ('../connection.php');
+// $name = $_SESSION['name'];
+// $id = $_SESSION['id'];
+// if(empty($id))
+// {
+//     header("Location: index.php"); 
+// }
+
+
 if(isset($_REQUEST['sbt-book-btn']))
 {
     $book_name = trim($_POST['book_name']);
@@ -19,37 +29,48 @@ if(isset($_REQUEST['sbt-book-btn']))
     $availability = $_POST['availability'];
 
     // similarity check
-    $threshold = 80;
-    $isDuplicate = false;
-    $similarTitle = '';
+$threshold = 80; // similarity percentage threshold
+$isDuplicate = false;
+$similarMatch = '';
 
-    $fetch_books = mysqli_query($conn, "SELECT book_name FROM tbl_book");
-    while ($row = mysqli_fetch_assoc($fetch_books)) {
-        $existingTitle = $row['book_name'];
-        similar_text(strtolower($book_name), strtolower($existingTitle), $percent);
+$fetch_books = mysqli_query($conn, "SELECT book_name, author, publisher FROM tbl_book");
+while ($row = mysqli_fetch_assoc($fetch_books)) {
+    $bookPercent = 0;
+    $authorPercent = 0;
+    $publisherPercent = 0;
 
-        if ($percent >= $threshold) {
-            $isDuplicate = true;
-            $similarTitle = $existingTitle;
-            break;
-        }
+    similar_text(strtolower($book_name), strtolower($row['book_name']), $bookPercent);
+    similar_text(strtolower($author_name), strtolower($row['author']), $authorPercent);
+    similar_text(strtolower($publisher_name), strtolower($row['publisher']), $publisherPercent);
+
+    // if ($bookPercent >= $threshold || $authorPercent >= $threshold || $publisherPercent >= $threshold) {
+    if (
+    $bookPercent >= $threshold &&
+    $authorPercent >= $threshold &&
+    $publisherPercent >= $threshold
+    ){
+
+        $isDuplicate = true;
+        $similarMatch = "Book: \"{$row['book_name']}\" | Author: \"{$row['author']}\" | Publisher: \"{$row['publisher']}\"";
+        break;
     }
+}
 
-    if ($isDuplicate) {
-        echo "<script>alert('Book NOT added. The title \"$book_name\" is $percent% similar to \"$similarTitle\".');</script>";
+if ($isDuplicate) {
+    echo "<script>alert('Book NOT added. A similar entry already exists:\\n$similarMatch');</script>";
+} else {
+    // Insert into database
+    $insert_book = mysqli_query($conn,"INSERT INTO tbl_book 
+        SET book_name='$book_name', category='$category_name', isbnno='$isbn', 
+            author='$author_name', publisher='$publisher_name', price='$price', 
+            quantity='$quantity', availability='$availability'");
+
+    if($insert_book) {
+        echo "<script>alert('Book added successfully.');</script>";
     } else {
-        // Step 2: Insert book
-        $insert_book = mysqli_query($conn,"INSERT INTO tbl_book 
-            SET book_name='$book_name', category='$category_name', isbnno='$isbn', 
-                author='$author_name', publisher='$publisher_name', price='$price', 
-                quantity='$quantity', availability='$availability'");
-
-        if($insert_book) {
-            echo "<script>alert('Book added successfully.');</script>";
-        } else {
-            echo "<script>alert('Failed to add book.');</script>";
-        }
+        echo "<script>alert('Failed to add book.');</script>";
     }
+}
 }
 
 ?>

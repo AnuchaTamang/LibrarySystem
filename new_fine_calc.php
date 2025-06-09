@@ -46,7 +46,8 @@ $result = $conn->query($sql);
         th {
             background-color: #f5f5f5;
         }
-        h2 {
+        h4 {
+            padding-top: 8px;
             color: #333;
         }
     </style>
@@ -69,11 +70,12 @@ include('include/header.php');
     <h4>Fine Calculation</h4>
 
 <table>
-    <thead>
+    <thead style="text-align:center;">
         <tr>
-            <th>Issue ID</th>
-            <th>Book Title</th>
+            <!-- <th>Issue ID</th> -->
             <th>User Name</th>
+            <th>Book Title</th>
+            
             <th>Issue Date</th>
             <th>Due Date</th>
             <th>Days Late</th>
@@ -98,9 +100,9 @@ include('include/header.php');
                 }
 
                 echo "<tr>
-                        <td>{$row['id']}</td>
-                        <td>{$row['book_name']}</td>
                         <td>{$row['user_name']}</td>
+                        <td>{$row['book_name']}</td>
+                        
                         <td>{$row['issue_date']}</td>
                         <td>{$row['due_date']}</td>
                         <td>{$days_late}</td>
@@ -112,13 +114,10 @@ include('include/header.php');
         }
         ?>
     </tbody>
-    </div>
-    </div>
-</table>
 
+</table>
+    </div>
+    </div>
 </body>
 </html>
 
-<?php
-$conn->close();
-?>

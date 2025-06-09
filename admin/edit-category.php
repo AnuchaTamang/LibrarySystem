@@ -1,12 +1,22 @@
 <?php
+include '../connection.php';
 session_start();
-include ('../connection.php');
-$name = $_SESSION['name'];
-$id = $_SESSION['id'];
-if(empty($id))
-{
-    header("Location: index.php"); 
+if (!isset($_SESSION['id']) || !isset($_SESSION['name'])) {
+    header("Location: index.php");
+    exit();
 }
+$name = $_SESSION['name']; 
+$id = $_SESSION['id'];
+// session_start();
+// include ('../connection.php');
+// $name = $_SESSION['name'];
+// $id = $_SESSION['id'];
+// if(empty($id))
+// {
+//     header("Location: index.php"); 
+// }
+
+
 $id = $_GET['id'];
 $fetch_query = mysqli_query($conn, "select * from tbl_category where id='$id'");
 $row = mysqli_fetch_array($fetch_query);

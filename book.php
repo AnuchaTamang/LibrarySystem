@@ -1,8 +1,8 @@
 <?php
 session_start();
 include ('connection.php');
-include('connection2.php'); 
-include('session_check.php');
+//include('connection2.php'); 
+// include('session_check.php');
 
 $name = $_SESSION['user_name'];
 $ids = $_SESSION['id'];
@@ -60,7 +60,7 @@ if(empty($ids))
                                                 <td><?php echo $row['author']; ?></td>
                                                 <td><?php echo $row['isbnno']; ?></td>
                                                 <td><?php echo $row['quantity']; ?></td>
-                                                <?php if($row['availability']==1){
+                                                <?php if($row['availability']==1 && $row['quantity'] > 0){
                                                   ?><td><span class="badge badge-success">Available</span></td>
                                         <?php } else { ?><td><span class="badge badge-danger">Not Available</span></td>
                                            <?php } 
@@ -115,22 +115,34 @@ if(empty($ids))
                                                       $res_data = mysqli_fetch_assoc($check_expiry);
 
                                                       if ($res_data && $today <= $res_data['expire_date']) {
+                                                        if ($row['availability'] == 1 && $row['quantity'] > 0){
                                                       ?>
                                                           <a href="book-issue.php?id=<?= $row['id']; ?>">
                                                               <button class="btn btn-success btn-sm">Issue (Reserved)</button>
                                                           </a>
-                                                      <?php } else { ?>
-                                                          <span class="badge badge-secondary">Reservation Expired</span>
-                                                      <?php } ?>
+                                                      <?php 
+                                                      } else { 
+                                                         echo '<span class="badge badge-danger">Not Available</span>';
+                                                      }
+                                                    }else{
+                                                          echo'<span class="badge badge-secondary">Reservation Expired</span>';
+                                                      }
+                                                      ?>
 
                                                   <?php else: ?>
-                                                      <a href="book-issue.php?id=<?= $row['id']; ?>">
-                                                          <button class="btn btn-success btn-sm">Issue</button>
-                                                      </a>
-                                                      <a href="book-reserve.php?id=<?= $row['id']; ?>">
-                                                          <button class="btn btn-warning btn-sm">Reserve</button>
-                                                      </a>
-                                                  <?php endif; ?>
+                                                        <?php if($row['quantity'] > 0): ?>
+                                                            <a href="book-issue.php?id=<?= $row['id']; ?>">
+                                                                <button class="btn btn-success btn-sm">Issue</button>
+                                                            </a>
+                                                        <?php else: ?>
+                                                            
+                                                        <?php endif; ?>
+
+                                                        <a href="book-reserve.php?id=<?= $row['id']; ?>">
+                                                            <button class="btn btn-warning btn-sm">Reserve</button>
+                                                        </a>
+                                                    <?php endif; ?>
+
                                                 </td>
 
 

@@ -1,13 +1,24 @@
 <?php
+include '../connection.php';
 session_start();
-include ('../connection.php');
-$name = $_SESSION['name'];
-$id = $_SESSION['id'];
-if(empty($id))
-{
-    header("Location: index.php"); 
+ //$name = $_SESSION['name'];
+ $id = $_SESSION['id'];
+if (!isset($_SESSION['id']) || !isset($_SESSION['name'])) {
+    header("Location: index.php");
+    exit();
 }
-?>
+$name = $_SESSION['name']; 
+// session_start();
+// include ('../connection.php');
+// $name = $_SESSION['name'];
+// $id = $_SESSION['id'];
+// if(empty($id))
+// {
+//     header("Location: index.php"); 
+// }
+ ?>
+
+
 <?php include('include/header.php'); ?>
   <div id="wrapper">
     <?php include('include/side-bar.php'); ?>
@@ -36,10 +47,37 @@ if(empty($id))
                 </thead>
               <tbody>
 										<?php 
-										$select_query = mysqli_query($conn, "select tbl_issue.status, tbl_issue.book_id, tbl_book.book_name,  tbl_book.category, tbl_issue.id, tbl_issue.user_name, tbl_book.quantity from tbl_issue inner join tbl_book on tbl_book.id=tbl_issue.book_id");
+                    $select_query = mysqli_query($conn, "
+                      SELECT tbl_issue.status, tbl_issue.book_id, tbl_book.book_name,  
+                            tbl_book.category, tbl_issue.id, tbl_issue.user_id, 
+                            tbl_issue.user_name, tbl_book.quantity 
+                      FROM tbl_issue 
+                      INNER JOIN tbl_book ON tbl_book.id = tbl_issue.book_id
+                  ");
+
+										// $select_query = mysqli_query($conn, "select tbl_issue.status, tbl_issue.book_id, tbl_book.book_name,  tbl_book.category, tbl_issue.id, tbl_issue.user_name, tbl_book.quantity from tbl_issue inner join tbl_book on tbl_book.id=tbl_issue.book_id");
 										$sn = 1;
 										while($row = mysqli_fetch_array($select_query))
-										{ ?>
+                    { 
+                    // Inside the while loop after fetching $row
+                      if ($row['status'] == 3 && $row['quantity'] == 0) {
+                          $user_id = $row['user_id']; // You might need to fetch this
+                          $book_name = $row['book_name'];
+
+                          // Check if notification already exists to avoid duplicates
+                          $check_notify = mysqli_query($conn, "SELECT id FROM tbl_notifications 
+                              WHERE user_id = '$user_id' 
+                              AND message LIKE '%$book_name%' 
+                              AND status = 0 
+                              AND DATE(created_at) = CURDATE()");
+
+                          if (mysqli_num_rows($check_notify) == 0) {
+                              $message = "Your request for book <b>$book_name</b> is pending. The book is currently unavailable.";
+                              mysqli_query($conn, "INSERT INTO tbl_notifications (user_id, message) VALUES ('$user_id', '$message')");
+                          }
+                      }
+?>
+										
                 <tr>
                     <td><?php echo $sn; ?></td>
                     <td><?php echo $row['book_name']; ?></td>

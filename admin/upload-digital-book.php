@@ -1,14 +1,21 @@
 <?php
+include '../connection.php';
 session_start();
-include('../connection.php');
+if (!isset($_SESSION['id']) || !isset($_SESSION['name'])) {
+    header("Location: index.php");
+    exit();
+}
+$name = $_SESSION['name']; 
+// session_start();
+// include('../connection.php');
 
 // Optional: check if admin is logged in
-$name = $_SESSION['name'];
-$id = $_SESSION['id'];
-if(empty($id))
-{
-    header("Location: index.php"); 
-}
+// $name = $_SESSION['name'];
+// $id = $_SESSION['id'];
+// if(empty($id))
+// {
+//     header("Location: index.php"); 
+// }
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

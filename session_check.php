@@ -2,7 +2,7 @@
 //session_start();
 
 // Set timeout duration (in seconds) 
-$timeout_duration = 300;
+$timeout_duration = 3000;
 
 if (isset($_SESSION['LAST_ACTIVITY'])) {
     if (time() - $_SESSION['LAST_ACTIVITY'] > $timeout_duration) {

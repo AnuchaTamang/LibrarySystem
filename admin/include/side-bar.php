@@ -26,13 +26,25 @@
           <a class="dropdown-item" href="view-category.php">View Category</a>
       </div>
       </li>
-       <li class="nav-item ">
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: white;">
+          <i class="fa fa-paper-plane"></i>
+          <span>Manage Requests</span>
+        </a>
+        <div class="dropdown-menu" aria-labelledby="pagesDropdown">
+          <a class="dropdown-item" href="issue-request.php">Book Issue Request</a>
+          <a class="dropdown-item" href="reserve-request.php">Book Reserve Request</a>
+      </div>
+      </li>
+
+
+       <!-- <li class="nav-item ">
         <a class="nav-link " href="issue-request.php" style="color: white;">
           <i class="fa fa-paper-plane"></i>
           <span>Book Issue Requests</span>
-        </a>
-        
-      </li>
+        </a>       
+      </li> -->
 
 
       <li class="nav-item dropdown">
@@ -46,18 +58,37 @@
       </div>
       </li>
 
-       <li class="nav-item ">
+       <!-- <li class="nav-item ">
         <a class="nav-link " href="reserve-request.php" style="color: white;">
           <i class="fa fa-paper-plane"></i>
           <span>Reserve Requests</span>
         </a>       
-      </li>
+      </li> -->
 
-       <li class="nav-item ">
+       <!-- <li class="nav-item ">
         <a class="nav-link " href="upload-digital-book.php" style="color: white;">
           <i class="fa fa-paper-plane"></i>
           <span>Add Digital Book</span>
+        </a>   
+      </li> -->
+
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="pagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: white;">
+          <i class="fa fa-book"></i>
+          <span>Digital Notes</span>
         </a>
-        
+        <div class="dropdown-menu" aria-labelledby="pagesDropdown">
+          <a class="dropdown-item" href="upload-digital-book.php">Add Notes</a>
+          <a class="dropdown-item" href="view-digital-book.php">View Notes</a>
+      </div>
       </li>
+
+      <li class="nav-item ">
+        <a class="nav-link " href="fine_history.php" style="color: white;">
+          <i class="fa fa-money"></i>
+          <span>Fine History</span>
+        </a>        
+      </li>
+      
      </ul>
