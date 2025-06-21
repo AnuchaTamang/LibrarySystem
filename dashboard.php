@@ -33,7 +33,39 @@ $issued_book = mysqli_query($conn,"select count(*) from tbl_issue where user_id=
          $total_fine += $diff * $fine_per_day;
      }
  }
- 
+
+// Check for due date reminders (popup logic)
+$showReminder = false;
+
+// Only check if reminder hasn't been shown today
+if (!isset($_SESSION['reminder_last_shown']) || $_SESSION['reminder_last_shown'] != $today) {
+    $reminders = [];
+
+    // Check issued book due dates
+    $issue_check = mysqli_query($conn, "SELECT due_date FROM tbl_issue WHERE user_id='$id' AND status=1");
+    while ($row = mysqli_fetch_assoc($issue_check)) {
+        $due_date = $row['due_date'];
+        $daysLeft = (new DateTime($today))->diff(new DateTime($due_date))->days;
+        if ($today <= $due_date && $daysLeft <= 2) {
+            $reminders[] = "Your issued book is due in $daysLeft day(s). Please return or renew it.";
+        }
+    }
+
+    // Check reserve expire dates
+    $reserve_check = mysqli_query($conn, "SELECT expire_date FROM tbl_reserve WHERE user_id='$id' AND status=1");
+    while ($row = mysqli_fetch_assoc($reserve_check)) {
+        $expire_date = $row['expire_date'];
+        $daysLeft = (new DateTime($today))->diff(new DateTime($expire_date))->days;
+        if ($today <= $expire_date && $daysLeft <= 2) {
+            $reminders[] = "Your reserved book will expire in $daysLeft day(s). Please issue it soon.";
+        }
+    }
+
+    if (!empty($reminders)) {
+        $_SESSION['reminder_last_shown'] = $today; // Remember for today
+        $showReminder = true;
+    }
+}
 
 
 
@@ -150,6 +182,21 @@ include('include/header.php'); ?>
 </div>
 </div>
 </div>
+
+
+<!-- Reminder Modal -->
+<?php if ($showReminder): ?>
+    <div id="reminderModal" class="modal" style="display:block; position: fixed; top: 20%; left: 50%; transform: translate(-50%, 0); z-index: 9999; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0,0,0,0.3);">
+        <h5><i class="fa fa-bell text-warning"></i> Reminder</h5>
+        <ul>
+            <?php foreach ($reminders as $note): ?>
+                <li><?= $note ?></li>
+            <?php endforeach; ?>
+        </ul>
+        <button onclick="document.getElementById('reminderModal').style.display='none'" class="btn btn-sm btn-primary">OK</button>
+    </div>
+<?php endif; ?>
+
   <a class="scroll-to-top rounded" href="#page-top">
     <i class="fas fa-angle-up"></i>
   </a>
