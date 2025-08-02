@@ -71,7 +71,7 @@ $name = $_SESSION['name'];
           </div>
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title">Available Books</h4>
+              <h4 class="title"><a href="view-book.php">Available Books</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $avail_book[0]; ?></strong><br>                
               </div>
@@ -95,7 +95,7 @@ $name = $_SESSION['name'];
           </div>
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title">Issued Books</h4>
+              <h4 class="title"><a href="issue-request.php">Issued Books</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $issued_book[0]; ?></strong><br>                
               </div>
@@ -143,7 +143,7 @@ $name = $_SESSION['name'];
           </div>
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title">Total User</h4>
+              <h4 class="title"><a href="view-users.php">Total User</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $total_user[0]; ?></strong><br>                 
               </div>

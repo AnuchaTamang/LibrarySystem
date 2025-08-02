@@ -22,7 +22,7 @@ if(empty($ids))
 
       <div class="container-fluid">
 
-        <h4>View Books</h4>
+        <h4>Books Lists</h4>
 
   <div class="card mb-3">
 
@@ -37,7 +37,7 @@ if(empty($ids))
                                                 <th>Author</th>
                                                 <th>Book No</th>
                                                 <th>Quantity</th>
-                                                <th>Availability</th>
+                                                <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
                                         </thead>
@@ -61,8 +61,8 @@ if(empty($ids))
                                                 <td><?php echo $row['isbnno']; ?></td>
                                                 <td><?php echo $row['quantity']; ?></td>
                                                 <?php if($row['availability']==1 && $row['quantity'] > 0){
-                                                  ?><td><span class="badge badge-success">Available</span></td>
-                                        <?php } else { ?><td><span class="badge badge-danger">Not Available</span></td>
+                                                  ?><td><span class="badge">Available</span></td>
+                                        <?php } else { ?><td><span class="badge">Not Available</span></td>
                                            <?php } 
                                           $id = $row['id'];
                                          

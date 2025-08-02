@@ -40,7 +40,7 @@ $unread = mysqli_num_rows(mysqli_query($conn, "
     <img src="img/cc.png" style="width:76px;height:70px;">     
 
     <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
-      <span>Welcome, <?php echo $name; ?></span>
+      <span class="text-white">Welcome, <?php echo $name; ?></span>
     </form>
 
     <ul class="navbar-nav ml-auto ml-md-0">

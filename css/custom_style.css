@@ -166,13 +166,13 @@ span.swatch {
 }
 .total
 {
-   background: #4cb750;
+   background: #4CAF50;
 }
 .issued {
-    background: #ffe10b;
+    background: #ffe837;
 }
 .available {
-    background: #ffe10b;
+    background: #fb7e36;
 }
 .widget-summary {
     display: table;
@@ -234,7 +234,7 @@ span.swatch {
     font-size: 24px;
     font-size: 1.9rem;
     font-weight: 600;
-    color: #ffffff;
+    color: #282828;
     vertical-align: middle;
 }
 .widget-summary .summary-footer {

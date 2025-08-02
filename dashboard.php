@@ -93,7 +93,7 @@ include('include/header.php'); ?>
           </div>
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title">Total Books</h4>
+              <h4 class="title"><a href="book.php">Total Books</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $total_book[0]; ?></strong><br>
                  
@@ -118,7 +118,7 @@ include('include/header.php'); ?>
 
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title">Book Issued</h4>
+              <h4 class="title"><a href="view-book.php">Book Issued</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $issued_book[0]; ?></strong><br>               
               </div>
@@ -157,7 +157,7 @@ include('include/header.php'); ?>
 
   <div class="col-sm-4">
     <section class="panel panel-featured-left panel-featured-primary">
-      <div class="panel-body total">
+      <div class="panel-body available">
         <div class="widget-summary">
           <div class="widget-summary-col widget-summary-col-icon">
             <div class="summary-icon bg-secondary">
@@ -166,7 +166,7 @@ include('include/header.php'); ?>
           </div>
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title">Fine</h4>
+              <h4 class="title"><a href="new_fine_calc.php">Fine</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $total_fine; ?></strong><br>
                  

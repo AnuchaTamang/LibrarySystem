@@ -35,7 +35,7 @@
    
            
     <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
-     <span >Welcome, <?php echo $name; ?></span> 
+     <span class="text-white" >Welcome, <?php echo $name; ?></span> 
     </form>
 
     <!-- Navbar -->
