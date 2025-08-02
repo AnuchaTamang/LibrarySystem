@@ -36,7 +36,7 @@ $unread = mysqli_num_rows(mysqli_query($conn, "
 </head>
 
 <body id="page-top">
-  <nav class="navbar navbar-expand navbar-dark bg-dark static-top">
+  <nav class="navbar navbar-expand navbar-dark bg-dark static-top" style="border-bottom: 1px solid #c4c4c4ff;">
     <img src="img/cc.png" style="width:76px;height:70px;">     
 
     <form class="d-none d-md-inline-block form-inline ml-auto mr-0 mr-md-3 my-2 my-md-0">
@@ -45,7 +45,7 @@ $unread = mysqli_num_rows(mysqli_query($conn, "
 
     <ul class="navbar-nav ml-auto ml-md-0">
 
-      <!-- 🔔 Notification Dropdown -->
+      <!--Notification Dropdown -->
       <li class="nav-item dropdown no-arrow mx-1">
         <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-toggle="dropdown">
           <i class="fas fa-bell"></i>
@@ -73,7 +73,7 @@ $unread = mysqli_num_rows(mysqli_query($conn, "
           <i class="fas fa-user"></i>
         </a>
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
-          <a class="dropdown-item" href="change-password.php">Change Password</a>
+          <!-- <a class="dropdown-item" href="change-password.php">Change Password</a> -->
           <a class="dropdown-item" href="logout.php">Logout</a>
         </div>
       </li>

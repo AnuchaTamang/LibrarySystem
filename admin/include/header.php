@@ -23,7 +23,7 @@
   </head>
 <body id="page-top">
 
-  <nav class="navbar navbar-expand navbar-dark bg-dark static-top">
+  <nav class="navbar navbar-expand navbar-dark bg-dark static-top" style="border-bottom: 1px solid #c4c4c4ff;">
 
     
     <img src="../img/cc.png" style="width:76px;height:70px;"> 
@@ -47,9 +47,7 @@
           <i class="fas fa-user"></i>
         </a>
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
-          
-          <!-- <a class="dropdown-item" href="change-password.php" >Change Password</a> -->
-          <a class="dropdown-item" href="logout.php" >Logout</a>
+          <a class="dropdown-item" href="logout.php">Logout</a>
         </div>
       </li>
     </ul>

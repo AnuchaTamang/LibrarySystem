@@ -107,7 +107,7 @@ if(empty($ids))
                                                       <span class="badge badge-danger">Rejected</span>
 
                                                   <?php elseif ($reserve_status === "0"): ?>
-                                                      <span class="badge badge-warning">Reserved (Pending)</span>
+                                                      <span class="badge badge-warning">Reserved Pending</span>
 
                                                   <?php elseif ($reserve_status === "1"): // Approved ?>
                                                       <?php
@@ -118,7 +118,7 @@ if(empty($ids))
                                                         if ($row['availability'] == 1 && $row['quantity'] > 0){
                                                       ?>
                                                           <a href="book-issue.php?id=<?= $row['id']; ?>">
-                                                              <button class="btn btn-success btn-sm">Issue (Reserved)</button>
+                                                              <button class="btn btn-success btn-sm">Issue Reserved</button>
                                                           </a>
                                                       <?php 
                                                       } else { 

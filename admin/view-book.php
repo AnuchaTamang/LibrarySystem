@@ -76,10 +76,10 @@ $id = $_SESSION['id'];
                 <td><?php echo $row['quantity']; ?></td>
                 <?php if($row['availability']==1)
                 {
-                  ?><td><span class="badge badge-success">Available</span></td>
+                  ?><td><span class="badge">Available</span></td>
                   <?php } 
                   else { ?>
-                  <td><span class="badge badge-danger">Not Available</span></td>
+                  <td><span class="badge">Not Available</span></td>
                   <?php } ?>   
                   <td>
                     <a href="edit-book.php?id=<?php echo $row['id'];?>"><i class="fa fa-pencil m-r-5"></i> Edit</a>

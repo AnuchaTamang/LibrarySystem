@@ -78,7 +78,7 @@ if (empty($name)) {
     <div class="main-content">
         <h4>Available Digital Notes</h4>
         <table>
-            <thead>
+            <thead style="text-align:center;">
                 <tr>
                     <th>Title</th>
                     <th>Category</th>
