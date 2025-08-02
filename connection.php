@@ -2,7 +2,7 @@
 $server="localhost:3307";
 $username="root";
 $password="";
-$databasename="lms";
+$databasename="library_management_system";
 
 $conn = mysqli_connect($server, $username, $password);
 
