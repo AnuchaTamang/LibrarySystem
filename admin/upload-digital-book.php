@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <td><input type="file" name="pdf_file" accept="application/pdf" required></td>
             </tr>
             <tr>
-                <td colspan="2"><button type="submit">Upload</button></td>
+                <td colspan="2"><button type="submit" style="border-radius: 8px;" class="btn btn-primary">Upload</button></td>
             </tr>
         </table>
     </form>
