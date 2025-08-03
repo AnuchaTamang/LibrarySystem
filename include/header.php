@@ -1,5 +1,5 @@
 <?php
-session_start();
+//session_start();
 include 'connection.php';
 
 $user_id = $_SESSION['id'];
@@ -35,6 +35,11 @@ $unread = $unread_row['cnt'];
   <link href="css/sb-admin.css" rel="stylesheet" />
   <link href="css/custom_style.css?ver=1.1" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css' rel='stylesheet' />
+  <link href="vendor/datatables/dataTables.bootstrap4.css" rel="stylesheet">
+  <link href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.9/themes/base/jquery-ui.css" rel="stylesheet" />
+  
   <!-- jQuery CDN -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
