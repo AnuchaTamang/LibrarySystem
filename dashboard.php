@@ -118,7 +118,7 @@ include('include/header.php'); ?>
 
           <div class="widget-summary-col">
             <div class="summary">
-              <h4 class="title"><a href="view-book.php">Book Issued</a></h4>
+              <h4 class="title"><a href="issued-book.php">Book Issued</a></h4>
               <div class="info">
                 <strong class="amount"><?php echo $issued_book[0]; ?></strong><br>               
               </div>
