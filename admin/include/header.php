@@ -23,7 +23,8 @@
   </head>
 <body id="page-top">
 
-  <nav class="navbar navbar-expand navbar-dark bg-dark static-top" style="border-bottom: 1px solid #c4c4c4ff;">
+  <nav class="navbar navbar-expand navbar-dark static-top" style="background-color: #079f9fff; border-bottom: 1px solid #c4c4c4ff;">
+
 
     
     <img src="../img/cc.png" style="width:76px;height:70px;"> 

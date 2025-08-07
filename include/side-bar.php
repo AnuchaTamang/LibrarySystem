@@ -38,4 +38,12 @@
           <span>Fine </span>
         </a>    
       </li>
+
+      <li class="nav-item ">
+        <a class="nav-link " href="scan-book.php" style="color: white;">
+          <i class="fa fa-barcode"></i>
+          <span>Scan Barcode </span>
+        </a>    
+      </li>
+
     </ul>
